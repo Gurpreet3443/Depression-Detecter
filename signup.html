@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Gurpreet - Sign Up</title>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+.shape1, .shape2, .shape3 {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.6; z-index: -1;
+}
+.shape1 { width: 300px; height: 300px; background: #ff7b59; top: -100px; left: -100px; }
+.shape2 { width: 250px; height: 250px; background: #6a11cb; bottom: -100px; right: -80px; }
+.shape3 { width: 200px; height: 200px; background: #2575fc; bottom: 100px; left: 60px; }
+.login-card {
+  width: 90%; max-width: 420px; padding: 50px 40px; border-radius: 25px;
+  background: rgba(255, 255, 255, 0.1); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(18px); text-align: center;
+}
+.login-logo { width: 80px; height: 80px; margin: 0 auto 20px; background: rgba(255,255,255,0.2);
+  border-radius: 50%; display:flex; justify-content:center; align-items:center; box-shadow:0 8px 20px rgba(255,255,255,0.2);}
+.login-logo img { width:55px; height:55px; }
+.login-card h3 { font-weight: 700; margin-bottom:10px; color:#fff; font-size:1.8rem;}
+.login-card p { color: rgba(255,255,255,0.7); margin-bottom:35px; font-size:15px;}
+.form-control { border-radius: 14px; padding:14px 18px; margin-bottom:20px; border:1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1); color:#fff; transition: all 0.4s ease; font-size:15px; backdrop-filter: blur(10px);}
+.form-control::placeholder { color: rgba(255,255,255,0.6);}
+.form-control:focus { border-color:#00d4ff; box-shadow: 0 0 12px rgba(0,212,255,0.6); outline:none; transform: scale(1.02);}
+.btnSubmit { font-weight:700; width:100%; color:#fff; background: linear-gradient(135deg, #7b61ff, #00d4ff); border:none;
+  border-radius:40px; padding:14px; transition: all 0.3s ease; box-shadow:0 6px 15px rgba(0,212,255,0.4); letter-spacing:0.8px;}
+.btnSubmit:hover { transform: translateY(-3px) scale(1.03); box-shadow:0 12px 25px rgba(0,212,255,0.55); background: linear-gradient(135deg, #00d4ff, #7b61ff);}
+.btnSubmit:active { transform: scale(0.98); box-shadow:0 3px 8px rgba(0,212,255,0.3);}
+.signup-link, .btnForgetPwd { display: inline-block; margin-top: 15px; color: rgba(255,255,255,0.85); font-size:14px; text-decoration:none; transition: color 0.3s;}
+.signup-link:hover, .btnForgetPwd:hover { color: #00d4ff;}
+@media (max-width: 576px) { .login-card { padding: 40px 30px; } }
+</style>
+</head>
+<body>
+
+<div class="shape1"></div>
+<div class="shape2"></div>
+<div class="shape3"></div>
+
+<div class="login-card">
+  <div class="login-logo">
+    <img src="{{ url_for('static', filename='img/bglogo.jpg') }}" alt="Logo">
+  </div>
+  <h3>Create Your Account 👋</h3>
+  <p>Sign up to start your 2-Minute Depression Test journey.</p>
+  <form action="/signup" method="POST">
+    <input type="text" name="username" class="form-control" placeholder="Username" required>
+    <input type="password" name="password" class="form-control" placeholder="Password" required>
+    <input type="submit" class="btnSubmit" value="Sign Up">
+  </form>
+  <a href="/" class="signup-link">Already have an account? Login</a>
+</div>
+
+</body>
+</html>
